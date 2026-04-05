@@ -1,0 +1,55 @@
+<div class="admin-shell">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <span class="admin-brand-text">Lumiere Admin</span>
+      <span class="admin-brand-sub">Management Portal</span>
+    </div>
+
+    <nav class="admin-nav">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="admin-nav-active"
+        class="admin-nav-item"
+      >
+        <span class="admin-nav-icon">{{ item.icon }}</span>
+        <span class="admin-nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a routerLink="/admin/orders" class="btn-new-order">+ New Order</a>
+      <a routerLink="/" class="admin-logout">
+        <span>↪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <div class="admin-main">
+    <!-- Top bar -->
+    <header class="admin-topbar">
+      <div class="admin-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search orders, customers..." class="search-input" />
+      </div>
+      <div class="admin-topbar-right">
+        <button class="topbar-icon-btn">🔔</button>
+        <button class="topbar-icon-btn">❓</button>
+        <div class="admin-user">
+          <div class="admin-user-info">
+            <span class="admin-user-name">Admin User</span>
+            <span class="admin-user-role">SUPER ADMIN</span>
+          </div>
+          <div class="admin-avatar">AU</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

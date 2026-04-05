@@ -1,0 +1,149 @@
+<div class="adm-page">
+  <!-- Page header -->
+  <div class="adm-page-header">
+    <div>
+      <h1 class="adm-page-title">Dashboard</h1>
+      <p class="adm-page-sub">Welcome back. Here's what's happening with Lumiere today.</p>
+    </div>
+    <div class="adm-header-actions">
+      <button class="btn-adm-outline">📅 Last 30 Days</button>
+      <button class="btn-adm-primary">⬇ Export Report</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="spinner"></div>
+
+  <ng-container *ngIf="!loading">
+    <!-- Stats row -->
+    <div class="adm-stats-row">
+      <div class="adm-stat-card">
+        <div class="adm-stat-top">
+          <span class="adm-stat-icon adm-icon-blue">💰</span>
+          <span class="adm-stat-badge badge-up">↗ +12.5%</span>
+        </div>
+        <div class="adm-stat-label">Total Revenue</div>
+        <div class="adm-stat-value">{{ formatMoney(stats.totalRevenue) }}</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-top">
+          <span class="adm-stat-icon adm-icon-blue">🛒</span>
+          <span class="adm-stat-badge badge-up">↗ +8.2%</span>
+        </div>
+        <div class="adm-stat-label">New Orders</div>
+        <div class="adm-stat-value">{{ stats.totalOrders }}</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-top">
+          <span class="adm-stat-icon adm-icon-blue">👥</span>
+          <span class="adm-stat-badge badge-neutral">— 0.0%</span>
+        </div>
+        <div class="adm-stat-label">Active Customers</div>
+        <div class="adm-stat-value">{{ stats.totalCustomers }}</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-top">
+          <span class="adm-stat-icon adm-icon-blue">⏱</span>
+          <span class="adm-stat-badge badge-down">↘ -15%</span>
+        </div>
+        <div class="adm-stat-label">Avg. Processing Time</div>
+        <div class="adm-stat-value">18.5h</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="adm-charts-row">
+      <!-- Bar chart -->
+      <div class="adm-card adm-chart-card">
+        <div class="adm-card-header">
+          <div>
+            <h3 class="adm-card-title">Revenue Overview</h3>
+            <p class="adm-card-sub">Monthly earnings comparison</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#2563eb"></span><span>This Year</span>
+            <span class="legend-dot" style="background:#93c5fd;margin-left:12px"></span><span>Last Year</span>
+          </div>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-wrap" *ngFor="let d of monthlyData">
+            <div class="bar-pair">
+              <div class="bar bar-curr" [style.height.%]="barHeight(d.val)"></div>
+              <div class="bar bar-prev" [style.height.%]="barHeight(d.val * 0.75)"></div>
+            </div>
+            <span class="bar-label">{{ d.month }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut chart -->
+      <div class="adm-card adm-donut-card">
+        <div class="adm-card-header">
+          <div>
+            <h3 class="adm-card-title">Service Mix</h3>
+            <p class="adm-card-sub">Popular service categories</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut-circle">
+            <span class="donut-pct">62%</span>
+            <span class="donut-label">PREMIUM</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="donut-legend-item" *ngFor="let s of serviceMix">
+            <span class="legend-dot" [style.background]="s.color"></span>
+            <span class="donut-legend-name">{{ s.name }}</span>
+            <span class="donut-legend-pct">{{ s.pct }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent orders table -->
+    <div class="adm-card">
+      <div class="adm-card-header">
+        <div>
+          <h3 class="adm-card-title">Recent Orders</h3>
+          <p class="adm-card-sub">Real-time order tracking and management</p>
+        </div>
+        <a routerLink="/admin/orders" class="btn-adm-link">View All →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>ORDER ID</th>
+              <th>CUSTOMER</th>
+              <th>SERVICE TYPE</th>
+              <th>STATUS</th>
+              <th>AMOUNT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let o of recentOrders">
+              <td><span class="order-id">{{ o.id }}</span></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="cust-avatar">{{ getCustomerName(o.customerId).charAt(0) }}</div>
+                  <div>
+                    <div class="cust-name">{{ getCustomerName(o.customerId) }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ o.services.length > 0 ? 'Giặt ủi' : '—' }}</td>
+              <td>
+                <span class="badge-status" [ngClass]="getStatusClass(o.status)">
+                  {{ getStatusLabel(o.status) }}
+                </span>
+              </td>
+              <td><b>{{ formatMoney(o.total) }}</b></td>
+            </tr>
+            <tr *ngIf="recentOrders.length === 0">
+              <td colspan="5" class="empty-row">Chưa có đơn hàng nào</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+</div>

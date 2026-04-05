@@ -1,0 +1,103 @@
+<div class="pub-page">
+  <!-- Hero -->
+  <section class="pub-hero products-hero">
+    <div class="pub-hero-inner">
+      <span class="hero-tag">LIQUID PRECISION SERVICES</span>
+      <h1 class="pub-hero-title">Chăm sóc từng sợi vải<br>với độ chính xác <span class="hero-accent">tuyệt đối.</span></h1>
+      <p class="pub-hero-desc">Chúng tôi tái định nghĩa dịch vụ giặt ủi thông qua quy trình chuẩn mực và công nghệ làm sạch tiên tiến nhất, mang lại sự tươi mới hoàn hảo cho trang phục của bạn.</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="pub-section">
+    <div class="pub-inner">
+      <div class="products-grid">
+        <!-- Card 1 - Basic with image -->
+        <div class="product-card product-card-wide">
+          <div class="product-card-text">
+            <span class="product-tag tag-blue">PHỔ BIẾN NHẤT</span>
+            <div class="product-icon">👕</div>
+            <h3 class="product-name">Giặt ủi cơ bản</h3>
+            <p class="product-desc">Giải pháp làm sạch hàng ngày cho quần áo thường nhật. Sử dụng nước làm mềm vải chuyên dụng, đảm bảo sạch khuẩn và hương thơm bền lâu.</p>
+            <div class="product-price">30k - 80k <span class="product-unit">/ lần giặt</span></div>
+            <a routerLink="/contact" class="btn-product-primary">Chọn dịch vụ</a>
+          </div>
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Giặt ủi cơ bản" />
+          </div>
+        </div>
+
+        <!-- Card 2 - Dry clean -->
+        <div class="product-card">
+          <div class="product-icon">👔</div>
+          <h3 class="product-name">Giặt hấp/Giặt khô</h3>
+          <p class="product-desc">Dành cho Suit, vây lụa, và các chất liệu nhạy cảm cần quy trình không dùng nước để bảo vệ form dáng.</p>
+          <div class="product-price">Từ 150.000 VNĐ</div>
+          <a routerLink="/contact" class="btn-product-outline">Chọn dịch vụ</a>
+        </div>
+
+        <!-- Card 3 - Stain removal -->
+        <div class="product-card">
+          <div class="product-icon">🧹</div>
+          <h3 class="product-name">Tẩy chuyên sâu</h3>
+          <p class="product-desc">Loại bỏ các vết bẩn cứng đầu như tương mực, dầu mỡ, vết đỏ bằng hóa chất organic an toàn cho da.</p>
+          <div class="product-price-link">Liên hệ báo giá</div>
+          <a routerLink="/contact" class="btn-product-outline">Chọn dịch vụ</a>
+        </div>
+
+        <!-- Card 4 - Leather with image -->
+        <div class="product-card product-card-wide product-card-wide-reverse">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Chăm sóc đồ da" />
+          </div>
+          <div class="product-card-text">
+            <span class="product-tag tag-orange">PREMIUM CARE</span>
+            <div class="product-icon">👜</div>
+            <h3 class="product-name">Chăm sóc đồ da</h3>
+            <p class="product-desc">Quy trình dưỡng da, phục hồi màu sắc và làm sạch túi xách, giày da cao cấp bởi các chuyên gia thủ công.</p>
+            <div class="product-price">Từ 300.000 VNĐ</div>
+            <a routerLink="/contact" class="btn-product-primary">Chọn dịch vụ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="pub-section process-section">
+    <div class="pub-inner process-inner">
+      <div class="process-left">
+        <h2 class="process-title">Quy trình<br><span class="hero-accent">Lumiere 5 Bước</span></h2>
+        <p class="process-desc">Mỗi sản phẩm gửi đến chúng tôi đều trải qua một hành trình nghiêm ngặt để đảm bảo sự tinh khiết tối đa.</p>
+        <div class="process-cert">
+          <span class="cert-icon">✓</span>
+          <div>
+            <div class="cert-title">Đã kiểm chứng</div>
+            <div class="cert-sub">Tiêu chuẩn ISO 9001:2015</div>
+          </div>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="process-step" *ngFor="let s of steps">
+          <span class="step-num">{{ s.num }}</span>
+          <div>
+            <h4 class="step-title">{{ s.title }}</h4>
+            <p class="step-desc">{{ s.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Sẵn sàng làm mới tủ đồ của bạn?</h2>
+      <p class="cta-desc">Tải ứng dụng hoặc đặt lịch trực tuyến ngay hôm nay để nhận ưu đãi 20% cho đơn hàng đầu tiên.</p>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn-cta-primary">Đặt lịch thu gom</a>
+        <a routerLink="/products" class="btn-cta-outline">Xem bảng giá đầy đủ</a>
+      </div>
+    </div>
+  </section>
+</div>

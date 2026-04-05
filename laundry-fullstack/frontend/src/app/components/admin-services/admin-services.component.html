@@ -1,0 +1,83 @@
+<div class="adm-page">
+  <div class="adm-page-header">
+    <div>
+      <h1 class="adm-page-title">Services</h1>
+      <p class="adm-page-sub">Manage service catalog and pricing</p>
+    </div>
+    <button class="btn-adm-primary" (click)="openAdd()">+ Add Service</button>
+  </div>
+
+  <div *ngIf="loading" class="spinner"></div>
+
+  <ng-container *ngIf="!loading">
+    <div *ngFor="let cat of categories" class="adm-card mb-6">
+      <div class="adm-card-header">
+        <h3 class="adm-card-title">{{ catIcon(cat) }} {{ cat }}</h3>
+        <span class="filter-count">{{ getByCategory(cat).length }} dịch vụ</span>
+      </div>
+      <div class="table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr><th>TÊN DỊCH VỤ</th><th>ĐƠN GIÁ</th><th>ĐƠN VỊ</th><th>DANH MỤC</th><th>ACTIONS</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of getByCategory(cat)">
+              <td><b>{{ p.name }}</b></td>
+              <td><span class="price-highlight">{{ formatMoney(p.price) }}</span></td>
+              <td>{{ p.unit }}</td>
+              <td><span class="category-tag">{{ p.category }}</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="btn-adm-sm btn-adm-sm-outline" (click)="openEdit(p)">✏ Sửa</button>
+                  <button class="btn-adm-sm btn-adm-sm-danger" (click)="delete(p.id)">🗑</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div *ngIf="categories.length === 0" class="adm-card">
+      <div class="empty-row">Chưa có dịch vụ nào. Thêm dịch vụ đầu tiên!</div>
+    </div>
+  </ng-container>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="showModal=false">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editing ? 'Sửa dịch vụ' : 'Thêm dịch vụ' }}</h3>
+        <button (click)="showModal=false" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="error" class="error-box">{{ error }}</div>
+        <div class="form-group">
+          <label class="form-label">Tên dịch vụ *</label>
+          <input [(ngModel)]="form.name" class="form-control" placeholder="VD: Giặt áo sơ mi" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Đơn giá (VNĐ) *</label>
+            <input type="number" [(ngModel)]="form.price" class="form-control" placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Đơn vị</label>
+            <select [(ngModel)]="form.unit" class="form-control">
+              <option *ngFor="let u of units" [value]="u">{{ u }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Danh mục</label>
+          <select [(ngModel)]="form.category" class="form-control">
+            <option *ngFor="let c of cats" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-adm-outline" (click)="showModal=false">Huỷ</button>
+        <button class="btn-adm-primary" (click)="save()" [disabled]="saving">{{ saving ? 'Đang lưu...' : 'Lưu' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

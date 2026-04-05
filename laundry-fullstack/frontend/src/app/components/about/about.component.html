@@ -1,0 +1,110 @@
+<div class="pub-page">
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <div class="about-hero-text">
+        <span class="hero-tag">VỀ CHÚNG TÔI</span>
+        <h1 class="pub-hero-title">Liquid <span class="hero-accent">Precision.</span></h1>
+        <p class="pub-hero-desc">Tại Lumiere Laundry, chúng tôi không chỉ giặt là. Chúng tôi tái định nghĩa sự tinh khiết thông qua quy trình chuẩn mực và công nghệ làm tuyệt.</p>
+        <blockquote class="about-quote">
+          "Mỗi tổ trang phục là một câu chuyện. Chúng tôi giúp câu chuyện đó luôn tươi mới và bền vững qua thời gian."
+        </blockquote>
+      </div>
+      <div class="about-hero-img">
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80" alt="Lumiere Premium Fabric" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="pub-section story-section">
+    <div class="pub-inner story-inner">
+      <div class="story-left">
+        <h2 class="story-title">Câu chuyện Lumiere</h2>
+      </div>
+      <div class="story-right">
+        <p class="story-text">Được thành lập với tầm nhìn mang lại dịch vụ chăm sóc vải vóc cao cấp nhất, Lumiere kết hợp công nghệ hiện đại với sự tỉ mỉ tinh tế trong thủ công. Chúng tôi hiểu rằng quần áo cao cấp đòi hỏi một quy trình ký xử lý khác biệt — không chỉ là sạch, mà là bảo tồn cấu trúc và linh hồn của chất liệu.</p>
+        <div class="story-stats">
+          <div class="story-stat" *ngFor="let s of stats">
+            <div class="story-stat-val">{{ s.value }}</div>
+            <div class="story-stat-label">{{ s.label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="pub-section">
+    <div class="pub-inner">
+      <div class="section-header">
+        <h2 class="section-title">Quy trình hoàn hảo</h2>
+        <p class="section-desc">Sự tỉ mỉ thể hiện qua từng bước trong quy trình khép kín của chúng tôi.</p>
+      </div>
+      <div class="process-cards">
+        <div class="process-card" *ngFor="let s of steps">
+          <div class="process-card-icon">{{ s.icon }}</div>
+          <h4 class="process-card-title">{{ s.title }}</h4>
+          <p class="process-card-desc">{{ s.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facility Section -->
+  <section class="pub-section facility-section">
+    <div class="pub-inner">
+      <div class="section-header">
+        <h2 class="section-title">Cơ sở vật chất chuẩn quốc tế</h2>
+        <p class="section-desc">Không gian làm việc sạch sẽ, hiện đại với hệ thống lọc nước và xử lý khí tỳ không tới tần.</p>
+      </div>
+      <div class="facility-grid">
+        <div class="facility-img-main">
+      <img src="assets/pictures/quan.jpg.jpg" alt="Lumiere Facility" />
+        </div>
+        <div class="facility-cards">
+          <div class="facility-card facility-card-teal">
+            <span class="facility-label">CARE DETAIL</span>
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=300&q=80" alt="Care Detail" />
+          </div>
+          <div class="facility-card facility-card-green">
+            <span class="facility-eco">♻️</span>
+            <span class="facility-eco-text">ECO FRIENDLY SOLUTION</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="pub-section">
+    <div class="pub-inner">
+      <div class="section-header">
+        <h2 class="section-title">Đội ngũ chuyên gia</h2>
+        <p class="section-desc">Những người đang sau sự hoàn hảo của từng nếp vải.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" *ngFor="let m of team">
+          <div class="team-img-wrap">
+            <img [src]="m.img" [alt]="m.name" class="team-img" />
+            <span class="team-badge">✓</span>
+          </div>
+          <h4 class="team-name">{{ m.name }}</h4>
+          <div class="team-role">{{ m.role }}</div>
+          <p class="team-desc">{{ m.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Sẵn sàng trải nghiệm dịch vụ giặt là thế hệ mới?</h2>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn-cta-primary">Đặt lịch ngay bây giờ</a>
+        <a routerLink="/products" class="btn-cta-outline">Xem bảng giá</a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,100 @@
+<div class="pub-page">
+  <!-- Header -->
+  <section class="contact-hero">
+    <div class="pub-inner">
+      <h1 class="contact-title">Liên hệ với <span class="hero-accent">Lumiere</span></h1>
+      <p class="contact-desc">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn trong việc chăm sóc trang phục cao cấp nhất.</p>
+    </div>
+  </section>
+
+  <!-- Contact grid -->
+  <section class="pub-section">
+    <div class="pub-inner contact-grid">
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h3 class="form-card-title">Gửi yêu cầu hỗ trợ</h3>
+
+        <div *ngIf="submitted" class="success-msg">
+          ✅ Cảm ơn bạn! Chúng tôi sẽ liên hệ lại trong vòng 24 giờ.
+        </div>
+
+        <div *ngIf="!submitted">
+          <div class="cf-row">
+            <div class="form-group">
+              <label class="form-label">Họ và tên</label>
+              <input class="form-control" [(ngModel)]="form.name" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại</label>
+              <input class="form-control" [(ngModel)]="form.phone" placeholder="090 123 4567" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-control" [(ngModel)]="form.email" placeholder="email@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lời nhắn của bạn</label>
+            <textarea class="form-control" [(ngModel)]="form.message" rows="4" placeholder="Bạn cần chúng tôi giúp gì?"></textarea>
+          </div>
+          <button class="btn-submit" (click)="submitForm()">Gửi lời nhắn</button>
+        </div>
+      </div>
+
+      <!-- Info side -->
+      <div class="contact-info-side">
+        <div class="contact-info-cards">
+          <div class="info-card">
+            <span class="info-icon">📞</span>
+            <div>
+              <div class="info-label">HOTLINE</div>
+              <div class="info-value">1900 6789</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">✉️</span>
+            <div>
+              <div class="info-label">EMAIL</div>
+              <div class="info-value">hello&#64;lumiere.vn</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card info-card-full">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">ĐỊA CHỈ</div>
+            <div class="info-value">246 Đường Lê Văn Sỹ, Phường 1, Tân Bình, TP.HCM</div>
+          </div>
+        </div>
+        <!-- Map placeholder -->
+        <div class="map-placeholder">
+          <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=600&q=80" alt="Map" class="map-img" />
+          <div class="map-pin">
+            <span class="map-dot">📍</span>
+            <span class="map-office">Văn phòng Lumiere</span>
+            <a href="#" class="map-dir">Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="pub-section faq-section">
+    <div class="pub-inner">
+      <div class="section-header">
+        <h2 class="section-title">Câu hỏi thường gặp</h2>
+        <p class="section-desc">Giải đáp nhanh những thắc mắc của bạn về dịch vụ giặt ủi cao cấp</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let f of faqs; let i = index">
+          <button class="faq-question" (click)="toggleFaq(i)">
+            {{ f.q }}
+            <span class="faq-icon">{{ f.open ? '−' : '+' }}</span>
+          </button>
+          <div class="faq-answer" [class.faq-open]="f.open">{{ f.a }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

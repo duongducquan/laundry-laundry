@@ -1,0 +1,111 @@
+<div class="adm-page">
+  <div class="adm-page-header">
+    <div>
+      <h1 class="adm-page-title">Orders</h1>
+      <p class="adm-page-sub">Manage and track all laundry orders</p>
+    </div>
+    <button class="btn-adm-primary" (click)="showModal=true">+ New Order</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="adm-card adm-filter-bar">
+    <div class="filter-search">
+      <span>🔍</span>
+      <input [(ngModel)]="searchText" (ngModelChange)="applyFilter()" placeholder="Tìm đơn hàng, khách hàng..." class="filter-input" />
+    </div>
+    <div class="filter-tabs">
+      <button *ngFor="let f of statusFilters"
+        class="filter-tab"
+        [class.filter-tab-active]="filterStatus === f.val"
+        (click)="setFilter(f.val)">{{ f.label }}</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="spinner"></div>
+
+  <div class="adm-card" *ngIf="!loading">
+    <div class="table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>ORDER ID</th><th>CUSTOMER</th><th>DUE DATE</th><th>STATUS</th><th>AMOUNT</th><th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of filtered">
+            <td><span class="order-id">{{ o.id }}</span></td>
+            <td>
+              <div class="customer-cell">
+                <div class="cust-avatar">{{ getCustomerName(o.customerId).charAt(0) }}</div>
+                <div>
+                  <div class="cust-name">{{ getCustomerName(o.customerId) }}</div>
+                  <div class="cust-phone">{{ getCustomerPhone(o.customerId) }}</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ o.dueDate }}</td>
+            <td><span class="badge-status" [ngClass]="getStatusClass(o.status)">{{ getStatusLabel(o.status) }}</span></td>
+            <td><b>{{ formatMoney(o.total) }}</b></td>
+            <td>
+              <div class="action-btns">
+                <button *ngIf="nextStatus(o.status)" class="btn-adm-sm btn-adm-sm-primary"
+                  (click)="updateStatus(o.id, nextStatus(o.status)!)">{{ nextStatusLabel(o.status) }}</button>
+                <button class="btn-adm-sm btn-adm-sm-danger" (click)="deleteOrder(o.id)">🗑</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="6" class="empty-row">Không có đơn hàng nào</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="showModal=false">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Tạo đơn hàng mới</h3>
+        <button (click)="showModal=false" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="error" class="error-box">{{ error }}</div>
+        <div class="form-group">
+          <label class="form-label">Khách hàng *</label>
+          <select [(ngModel)]="newOrder.customerId" class="form-control">
+            <option [value]="0">-- Chọn khách hàng --</option>
+            <option *ngFor="let c of customers" [value]="c.id">{{ c.name }} - {{ c.phone }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ngày hẹn trả</label>
+          <input type="date" [(ngModel)]="newOrder.dueDate" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dịch vụ *</label>
+          <div class="price-list-mini">
+            <div class="price-mini-item" *ngFor="let p of prices">
+              <div class="price-mini-info">
+                <span class="price-mini-name">{{ p.name }}</span>
+                <span class="price-mini-price">{{ formatMoney(p.price) }}/{{ p.unit }}</span>
+              </div>
+              <input type="number" min="0" [(ngModel)]="newOrder.selectedPrices[p.id]" class="qty-input" placeholder="0" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú</label>
+          <textarea [(ngModel)]="newOrder.note" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="modal-total">Tổng: <b>{{ formatMoney(calcTotal()) }}</b></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-adm-outline" (click)="showModal=false">Huỷ</button>
+        <button class="btn-adm-primary" (click)="saveOrder()" [disabled]="saving">
+          {{ saving ? 'Đang lưu...' : 'Tạo đơn' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
